@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState, useCallback } from "react";
 import { gsap } from "gsap";
-import MetaBalls from "../MetaBalls/MetaBalls";
+import Image from "next/image";
 
 export interface BentoCardProps {
   color?: string;
@@ -727,11 +727,15 @@ const MagicBento: React.FC<BentoProps> = ({
                 >
                   <div className="card__header flex items-start justify-start mb-4 relative text-white">
                     <div className="card__logo rounded-lg  backdrop-blur-sm w-12 h-12 flex items-center justify-center">
-                      <img
-                        src={card.logoSrc}
-                        alt={card.label}
-                        className="w-12 h-12 object-contain"
-                      />
+                      {card.logoSrc && (
+                        <Image
+                          src={card.logoSrc}
+                          alt={card.label ?? "Service icon"}
+                          width={48}
+                          height={48}
+                          className="w-12 h-12 object-contain"
+                        />
+                      )}
                     </div>
                   </div>
                   <div className="card__content flex flex-col justify-end  relative text-white">
@@ -869,11 +873,15 @@ const MagicBento: React.FC<BentoProps> = ({
               >
                 <div className="card__header flex items-start justify-start mb-4 relative text-white">
                   <div className="card__logo  rounded-lg p-2 backdrop-blur-sm w-12 h-12 flex items-center justify-center">
-                    <img
-                      src={card.logoSrc}
-                      alt={card.label}
-                      className="w-8 h-8 object-contain"
-                    />
+                    {card.logoSrc && (
+                      <Image
+                        src={card.logoSrc}
+                        alt={card.label ?? "Service icon"}
+                        width={32}
+                        height={32}
+                        className="w-8 h-8 object-contain"
+                      />
+                    )}
                   </div>
                 </div>
                 <div className="card__content flex flex-col justify-end flex-1 relative text-white">

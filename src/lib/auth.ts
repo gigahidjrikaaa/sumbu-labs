@@ -1,12 +1,12 @@
 import jwt from "jsonwebtoken";
 import { cookies } from "next/headers";
 
-const JWT_SECRET = process.env.JWT_SECRET!;
+const getJwtSecret = () => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || !secret.trim()) return null;
+  return secret;
+};
 const ADMIN_COOKIE_NAME = process.env.ADMIN_COOKIE_NAME || "sb_admin_token";
-
-if (!JWT_SECRET) {
-  throw new Error("Please define JWT_SECRET in .env.local");
-}
 
 export interface JwtPayload {
   // For team member login
@@ -23,12 +23,18 @@ export function signJwt(
   payload: JwtPayload,
   expiresIn: string | number = "7d"
 ): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn } as jwt.SignOptions);
+  const secret = getJwtSecret();
+  if (!secret) {
+    throw new Error("JWT_SECRET is not set");
+  }
+  return jwt.sign(payload, secret, { expiresIn } as jwt.SignOptions);
 }
 
 export function verifyJwt(token: string): JwtPayload | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as JwtPayload;
+    const secret = getJwtSecret();
+    if (!secret) return null;
+    return jwt.verify(token, secret) as JwtPayload;
   } catch {
     return null;
   }
@@ -57,6 +63,7 @@ export async function getAuthToken(): Promise<string | null> {
 }
 
 export async function verifyAuth(): Promise<JwtPayload | null> {
+  if (!getJwtSecret()) return null;
   const token = await getAuthToken();
   if (!token) return null;
   return verifyJwt(token);

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import {
   motion,
   useMotionValue,
@@ -156,9 +157,11 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
                 }deg) translateZ(${radius}px)`,
               }}
             >
-              <img
+              <Image
                 src={url}
-                alt="gallery"
+                alt="Team member"
+                width={300}
+                height={200}
                 className="pointer-events-none h-full w-auto rounded-[15px] border-[3px] border-white object-cover transition-transform duration-300 ease-out group-hover:scale-105 sm:h-[120px] sm:w-[200px] md:h-[150px] md:w-[250px]"
               />
             </div>
